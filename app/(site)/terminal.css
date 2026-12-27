@@ -27,7 +27,7 @@ pre button.kb,pre button.kb *{font-weight:600;text-decoration:underline;text-dec
 pre button:focus-visible{text-decoration:underline;text-decoration-color:var(--c1);text-decoration-thickness:2px;text-underline-offset:3px}
 #pi-a [data-k]:hover{color:var(--ink);font-weight:600}
 .cmd .x:hover{color:var(--c1);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.b{color:var(--soft)}.mut{color:var(--muted)}.tt{font-weight:600}.dim{opacity:.85}
+.b{color:var(--soft)}.mut{color:var(--muted)}.tt{font-weight:600}.it{font-style:italic}.dim{opacity:.85}
 .c1{color:var(--c1)}.c2{color:var(--c2)}.c3{color:var(--c3)}.c4{color:var(--c4)}.c5{color:var(--c5)}
 
 .nav{position:sticky;top:0;z-index:10;background:var(--paper)}
