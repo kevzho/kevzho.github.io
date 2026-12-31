@@ -1,11 +1,10 @@
 {
   "framework": null,
+  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/resume", "destination": "/resume.pdf" },
-    { "source": "/cv", "destination": "/cv.html" },
-    { "source": "/assets/resume/resume.pdf", "destination": "/resume.pdf" },
-    { "source": "/(now|timeline|projects|research|experience)", "destination": "/work.html" },
+    { "source": "/(resume|assets/resume/resume.pdf)", "destination": "/resume.pdf" },
+    { "source": "/(now|timeline|projects|research|experience)", "destination": "/work" },
     { "source": "/(hobbies|about|contact|learning|blog|stemmed-in|uses|playground)", "destination": "/" }
   ]
 }
