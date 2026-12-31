@@ -1,7 +1,6 @@
-// light/dark switch. follows the visitor's system until they pick one.
+// light/dark switch. starts in light mode, and remembers what the visitor picks.
 const root = document.documentElement;
-const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-root.dataset.theme = localStorage.theme || system;
+root.dataset.theme = localStorage.theme || "light";
 
 function toggleTheme() {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";

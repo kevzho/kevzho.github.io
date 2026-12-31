@@ -1,15 +1,15 @@
 @import url("https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital@0;1&display=swap");
 
-/* colors: light-dark(light mode, dark mode). --sand is the site's "white" */
+/* colors: light-dark(light mode, dark mode). --tint is the site's "white" */
 :root {
-  color-scheme: light dark;
-  --sand: #f6eadc;
-  --bg: light-dark(var(--sand), #1e1e1e);
-  --bar: light-dark(#ecdac6, #2c2c2c);
-  --ink: light-dark(#000000, var(--sand));  /* names, titles */
-  --text: light-dark(#403a34, #cdc2b6);     /* normal text */
-  --muted: light-dark(#62594f, #a1978c);    /* dates, details */
-  --rule: light-dark(#d9c3aa, #3f3b37);
+  color-scheme: light;
+  --tint: #f1ecfb;
+  --bg: light-dark(var(--tint), #1e1e1e);
+  --bar: light-dark(#e2d9f4, #2c2c2c);
+  --ink: light-dark(#000000, var(--tint));  /* names, titles */
+  --text: light-dark(#38333f, #c5bfd0);     /* normal text */
+  --muted: light-dark(#5c556b, #9c95aa);    /* dates, details */
+  --rule: light-dark(#cbbfe4, #3b3842);
 }
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
@@ -52,8 +52,8 @@ nav [aria-current] { background: var(--bg); color: var(--ink); }
 
 /* the picture under the sidebar, hung on a nail */
 figure { margin: 0; padding: 48px 16px 32px; background: var(--bar); border-right: 1px solid var(--rule); text-align: center; }
-.frame { position: relative; max-width: 260px; margin: 0 auto; padding: 6px; background: var(--sand); border: 1px solid var(--muted); }
-.frame img { display: block; width: 100%; filter: grayscale(1); mix-blend-mode: multiply; } /* multiply turns white into sand */
+.frame { position: relative; max-width: 260px; margin: 0 auto; padding: 6px; background: var(--tint); border: 1px solid var(--muted); }
+.frame img { display: block; width: 100%; filter: grayscale(1); mix-blend-mode: multiply; } /* multiply turns white into the tint */
 figure::before { content: ""; display: block; width: 50px; height: 50px; margin: 0 auto -26px; border: solid var(--muted); border-width: 1px 0 0 1px; rotate: 45deg; }
 
 /* prompts: every h1 looks like a typed command */
@@ -98,7 +98,7 @@ a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 
 /* cv card */
-.card { color-scheme: light; display: block; border: 1px solid var(--rule); background: var(--sand); color: var(--ink); text-decoration: none; }
+.card { color-scheme: light; display: block; border: 1px solid var(--rule); background: var(--tint); color: var(--ink); text-decoration: none; }
 .card:hover { border-color: var(--ink); }
 .card img { display: block; width: 100%; margin-bottom: 12px; border-bottom: 1px solid var(--rule); mix-blend-mode: multiply; }
 .card span, .card small { padding: 0 16px; }
