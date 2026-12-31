@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>writing | kevin zhou</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="roulette.js" defer></script>
+</head>
+<body>
+
+<div class="bar">
+  <span class="lights" aria-hidden="true">●●●</span>
+  <span class="title">kevinzhou.dev — -zsh</span>
+  <button type="button" onclick="toggleTheme()" aria-label="switch between light and dark mode"></button>
+</div>
+
+<nav>
+  <a href="index.html">home</a>
+  <a href="publications.html">publications</a>
+  <a href="work.html">work</a>
+  <a href="writing.html" aria-current="page">writing</a>
+  <a href="cv.html">cv</a>
+</nav>
+
+<figure><div class="frame"><img src="photos/kpot.jpg" alt="kevin at dinner with friends"></div></figure>
+
+<main>
+  <h1>writing</h1>
+
+  <!-- the list. each button opens the <dialog> below with the same id -->
+  <ul>
+    <li>
+      <button type="button" onclick="read(lavender)">oh, lavender</button>
+      <small>dec 25 · "he’s slumping ..."</small>
+    </li>
+    <li>
+      <button type="button" onclick="read(footprints)">a set of footprints</button>
+      <small>dec 15 · "the leather chafes ..."</small>
+    </li>
+    <li>
+      <button type="button" onclick="read(melon)">bitter melon</button>
+      <small>nov 27 · "i spit the crescented green ..."</small>
+    </li>
+    <li>
+      <button type="button" onclick="read(timeless)">timeless window</button>
+      <small>nov 22 · "sometimes i feel like ..."</small>
+    </li>
+  </ul>
+</main>
+
+<!-- the full poems -->
+<dialog id="lavender" aria-label="oh, lavender" closedby="any">
+  <form method="dialog"><h2>oh, lavender</h2><button>[ close ]</button></form>
+<pre><i>oh, lavender</i>
+
+he’s slumping
+his pitch-black coffee
+spills from a loose grip
+
+branding his palm
+blotching his skin
+reddening his thumb
+nothing.
+
+the scalding liquid
+only tingles his throat
+
+yesterday?
+today?
+tomorrow?
+indistinguishable
+the world, seen
+but only
+muddled
+incoherent
+
+<i>oh, lavender.</i>
+he doesn’t understand.
+the lavender still lingers
+on the sweater
+that she once wore
+
+the daisies and tulips
+not withered just yet
+
+but the empty chair
+where her laughter once sat
+the room fills
+with vacant silence
+
+he sits at the dinner table
+his eyes, once shallow
+now water-well deep</pre>
+</dialog>
+
+<dialog id="footprints" aria-label="a set of footprints" closedby="any">
+  <form method="dialog"><h2>a set of footprints</h2><button>[ close ]</button></form>
+<pre>the leather chafes
+the insides of our thighs
+the straps bite into
+the hollows of our backs
+
+the last of the conifers
+now scattered well below us
+
+we have already been branded
+by the burn of the cold
+our eyelashes rimmed by
+the crust of the frost
+and our fingers lock
+around the handles of our axes
+
+and as each pick gouges the ice
+and as each step tests my footing
+we begin to count our breaths
+instead of our steps
+
+then the snowpack gives out
+and we fall
+down
+down
+down to the ground
+crumpled in the snow
+eyes straining at
+the indifferent heaven
+
+for the first time
+since the trees disappeared
+there is nothing in my hands
+
+but another hand reaches for mine
+it’s trembling
+so i take it
+sweeping away the crystals
+from my cheeks
+
+and i wrap my fingers
+around my axe
+back into the conifers
+back into the burning cold
+
+i count my steps again
+
+this time, as i look back
+i count only one set
+of footprints in the snow</pre>
+</dialog>
+
+<dialog id="melon" aria-label="bitter melon" closedby="any">
+  <form method="dialog"><h2>bitter melon</h2><button>[ close ]</button></form>
+<pre>i spit the crescented green
+its bitterness settling into
+the crevices of my tongue
+
+across the table
+my mom fishes another crescent
+moving her wooden chopsticks
+from the porcelain to my bowl
+and the few grains of jasmine rice
+barely cover up the acrid aftertaste
+
+only on sundays
+do i suffer the wrath of bitter melon
+
+but the dining chairs grow smaller
+and my feet can touch the floor
+and the milk stains disappear
+from the corners of my mouth
+
+only on sundays
+does the bitterness return
+
+for a period, i wondered how many sundays
+remain between now and a kitchen of my own
+tonight, there are no chopsticks
+there is no milk
+
+i’ll cut some of those green crescents tonight
+and rinse them under the faucet
+but they aren’t quite as bitter
+as I remember
+
+no, mom
+i never learned how to love the taste
+only the sundays that came with it</pre>
+</dialog>
+
+<dialog id="timeless" aria-label="timeless window" closedby="any">
+  <form method="dialog"><h2>timeless window</h2><button>[ close ]</button></form>
+<pre>sometimes i feel like
+i stare through a window
+back into my past
+
+the soulfullness in the sun
+the poorly-drawn turkey hand
+the cushiness in the wind
+nothing but a low hum
+
+and the brown mulch
+rises over my bare toes
+and there i see it
+
+the guffaws of recreation
+the incense of popsicles
+the prickling of verdant grass
+an enveloping sensation
+
+then through the halls
+a backpack worn by a kid
+hair drenched in sweat
+
+the keychain jingles
+the sprinting hastens
+the arms, flailing now
+
+and he was smiling,
+rapturous in the thrill
+of being himself</pre>
+</dialog>
+
+<script>
+  // open a poem at its first line
+  function read(poem) {
+    poem.showModal();
+    poem.scrollTop = 0;
+  }
+</script>
+
+</body>
+</html>

@@ -1,4 +1,11 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs"
+  "framework": null,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/resume", "destination": "/resume.pdf" },
+    { "source": "/cv", "destination": "/cv.html" },
+    { "source": "/assets/resume/resume.pdf", "destination": "/resume.pdf" },
+    { "source": "/(now|timeline|projects|research|experience)", "destination": "/work.html" },
+    { "source": "/(hobbies|about|contact|learning|blog|stemmed-in|uses|playground)", "destination": "/" }
+  ]
 }

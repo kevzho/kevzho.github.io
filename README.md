@@ -1,35 +1,29 @@
-# kevin zhou
+# kevinzhou.dev
 
-Personal site, built with the Next.js App Router and exported as a static site to GitHub Pages.
+Plain HTML and CSS, terminal-themed. No framework, no build step.
 
-## Structure
+- `index.html`: home page (blurb and links)
+- `publications.html`, `work.html`, `writing.html`, `cv.html`: the other pages
+- `resume.pdf`: the cv, and `cv.png`: the picture of its first page
+- `photos/`: the picture hanging on each page
+- `style.css`: all the styling
+- `theme.js`: the light/dark switch
+- `roulette.js`: the lines rolling through the window title
+- `vercel.json`: sends old URLs to the new pages
 
-```txt
-app/                  routes (/, /now, /timeline, /hobbies), layout, global styles
-components/site/      intro, nav, collage, age dock, footer, social icons
-components/now/       now-page rows
-components/hobbies/   bulletin board, piano, typing test, lift bars, playlist, fun-fact quiz
-content/              editable site content: now.ts, timeline.ts, hobbies.ts, site.ts
-lib/                  age math, intro boot script
-public/assets/        photos, icons, favicons, resume
-```
+The sidebar is copied into every page, so change it in all five `.html` files.
 
-Most updates are content-only: edit the files in `content/`.
+## Work on it
 
-Older URLs (`/experience`, `/about`, `/learning`, etc.) re-export the new pages so existing links keep working.
-
-## Development
-
-```bash
-npm install
-npm run dev
-npm run build   # static export to out/
-```
+Open this folder in VS Code and click **Go Live** in the bottom-right corner (Live Server extension).
+The site opens at http://127.0.0.1:5500 and refreshes every time you save.
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which builds the static export and publishes `out/` to GitHub Pages (Pages source: **GitHub Actions**). `public/.nojekyll` keeps Pages from running Jekyll on the output.
+Push to `main`. Vercel serves the files as they are.
 
-## Dependency audit note
+## Update the cv
 
-`npm audit` reports a moderate PostCSS advisory through Next's internal `postcss@8.4.31`. Don't run `npm audit fix --force`: it proposes downgrading to `next@9.3.3`, which removes App Router support. Upgrade Next when a release bumps its internal PostCSS.
+Replace `resume.pdf`, then make a new preview picture (on a Mac):
+
+    qlmanage -t -s 2200 -o . resume.pdf && mv resume.pdf.png cv.png

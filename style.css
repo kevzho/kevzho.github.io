@@ -1,0 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital@0;1&display=swap");
+
+/* colors: light-dark(light mode, dark mode). --sand is the site's "white" */
+:root {
+  color-scheme: light dark;
+  --sand: #f6eadc;
+  --bg: light-dark(var(--sand), #1e1e1e);
+  --bar: light-dark(#ecdac6, #2c2c2c);
+  --ink: light-dark(#000000, var(--sand));  /* names, titles */
+  --text: light-dark(#403a34, #cdc2b6);     /* normal text */
+  --muted: light-dark(#62594f, #a1978c);    /* dates, details */
+  --rule: light-dark(#d9c3aa, #3f3b37);
+}
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+/* page: window bar on top, sidebar on the left, content on the right */
+body {
+  display: grid;
+  grid-template: auto auto 1fr / 250px 1fr;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.65 "Google Sans Code", ui-monospace, monospace;
+}
+main { box-sizing: border-box; width: 100%; max-width: 648px; margin: 0 auto; padding: 40px 24px 72px; grid-area: 2 / 2 / 4 / 3; }
+main.wide { max-width: 1000px; }
+
+/* window bar */
+.bar {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+  font-size: 11px;
+}
+.lights { color: var(--muted); letter-spacing: 4px; }
+.bar button { padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.bar button::after { content: "[ dark ]"; }
+[data-theme="dark"] .bar button::after { content: "[ light ]"; }
+
+/* sidebar */
+nav { background: var(--bar); border-right: 1px solid var(--rule); font-size: 12px; }
+nav a { display: block; padding: 8px 16px; color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+nav [aria-current] { background: var(--bg); color: var(--ink); }
+
+/* the picture under the sidebar, hung on a nail */
+figure { margin: 0; padding: 48px 16px 32px; background: var(--bar); border-right: 1px solid var(--rule); text-align: center; }
+.frame { position: relative; max-width: 260px; margin: 0 auto; padding: 6px; background: var(--sand); border: 1px solid var(--muted); }
+.frame img { display: block; width: 100%; filter: grayscale(1); mix-blend-mode: multiply; } /* multiply turns white into sand */
+figure::before { content: ""; display: block; width: 50px; height: 50px; margin: 0 auto -26px; border: solid var(--muted); border-width: 1px 0 0 1px; rotate: 45deg; }
+
+/* prompts: every h1 looks like a typed command */
+h1, .prompt { margin: 0 0 20px; font-size: 14px; font-weight: 400; color: var(--ink); }
+.prompt { margin-top: 32px; }
+h1::before, .prompt::before { content: "kevin@kevinzhou.dev ~ % " / ""; color: var(--muted); }
+.prompt::after { content: "\2588" / ""; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* text */
+h2 { margin: 32px 0 12px; font-size: 12px; font-weight: 400; color: var(--muted); }
+p { margin: 0 0 12px; }
+.hello { font-size: 22px; color: var(--ink); }
+b { font-size: 1.08em; font-weight: 400; color: var(--ink); } /* emphasis: slightly larger and darker, never bold */
+small { display: block; font-size: 11px; color: var(--muted); }
+pre { margin: 0; font: inherit; white-space: pre-wrap; }
+ul { margin: 0; padding: 0; list-style: none; }
+li { margin-bottom: 14px; }
+
+/* poems: a list of buttons, and a pop-up window for each one */
+li button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+li button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+dialog {
+  box-sizing: border-box;
+  width: min(520px, 100vw - 32px);
+  max-height: 80vh;
+  padding: 0;
+  border: 1px solid var(--muted);
+  background: var(--bg);
+  color: var(--ink);
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+dialog form { position: sticky; top: 0; display: flex; justify-content: space-between; padding: 8px 16px; background: var(--bar); border-bottom: 1px solid var(--rule); }
+dialog h2 { margin: 0; font-size: 14px; color: var(--ink); }
+dialog form button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+dialog pre { padding: 24px 32px 40px; }
+body:has(dialog[open]) { overflow: hidden; }
+
+/* links */
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+
+/* cv card */
+.card { color-scheme: light; display: block; border: 1px solid var(--rule); background: var(--sand); color: var(--ink); text-decoration: none; }
+.card:hover { border-color: var(--ink); }
+.card img { display: block; width: 100%; margin-bottom: 12px; border-bottom: 1px solid var(--rule); mix-blend-mode: multiply; }
+.card span, .card small { padding: 0 16px; }
+.card small { padding-bottom: 12px; }
+
+/* small screens: the sidebar becomes a row of tabs */
+@media (max-width: 700px) {
+  body { grid-template: auto auto 1fr auto / 100%; }
+  main { grid-area: 3 / 1; }
+  figure { padding-top: 32px; border-right: 0; border-top: 1px solid var(--rule); }
+  nav { display: flex; flex-wrap: wrap; padding: 0 6px; border-right: 0; border-bottom: 1px solid var(--rule); }
+  nav a { padding: 6px 10px; }
+}
+@media (max-width: 500px) {
+  h1::before, .prompt::before { content: "~ % " / ""; }
+  .bar { flex-wrap: wrap; padding: 0 12px; }
+  .title { order: 1; width: 100%; padding-bottom: 8px; font-size: min(10px, 3vw); text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prompt::after { animation: none; }
+}
