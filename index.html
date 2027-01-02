@@ -10,9 +10,17 @@
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
-  <script src="roulette.js" defer></script>
 </head>
 <body>
+
+<!-- the intro animation. delete this block to turn it off -->
+<dialog id="intro" aria-label="intro">
+  <pre aria-hidden="true"></pre>
+  <pre aria-hidden="true"></pre>
+  <button type="button">[ press enter to continue ]</button>
+</dialog>
+<script src="world-map.js"></script>
+<script src="intro.js"></script>
 
 <div class="bar">
   <span class="lights" aria-hidden="true">●●●</span>

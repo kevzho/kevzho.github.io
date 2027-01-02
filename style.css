@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital@0;1&display=swap");
 
 /* colors: light-dark(light mode, dark mode). --tint is the site's "white" */
 :root {
@@ -22,7 +22,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 14px/1.65 "Google Sans Code", ui-monospace, monospace;
+  font: 14px/1.65 "IBM Plex Mono", ui-monospace, monospace;
 }
 main { box-sizing: border-box; width: 100%; max-width: 760px; margin: 0 auto; padding: 40px 24px 72px; grid-area: 2 / 2 / 4 / 3; }
 main.wide { max-width: 1000px; }
@@ -36,7 +36,6 @@ main.wide { max-width: 1000px; }
   padding: 0 16px;
   background: var(--bar);
   border-bottom: 1px solid var(--rule);
-  overflow: hidden;
   font-size: 12px;
 }
 .lights { color: var(--muted); letter-spacing: 4px; }
@@ -92,6 +91,14 @@ dialog form button { padding: 0; border: 0; background: none; color: inherit; fo
 dialog pre { padding: 24px 32px 40px; }
 body:has(dialog[open]) { overflow: hidden; }
 
+/* the intro: full-screen ascii on the home page, drawn by intro.js */
+#intro { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; overflow: hidden; font-size: clamp(7px, 0.8vw, 24px); line-height: 1.15; cursor: pointer; transition: opacity 0.7s; }
+#intro.leaving { opacity: 0; }
+#intro::backdrop { background: none; }
+#intro pre { position: absolute; inset: 0; padding: 0; white-space: pre; }
+#intro pre:first-child { color: var(--muted); }
+#intro button { position: absolute; bottom: 24px; left: 50%; translate: -50%; padding: 6px 12px; border: 0; outline: 0; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; animation: blink 1.4s steps(1) infinite; }
+
 /* links */
 a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
 a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
@@ -114,11 +121,10 @@ a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 }
 @media (max-width: 500px) {
   h1::before, .prompt::before { content: "~ % " / ""; }
-  .bar { flex-wrap: wrap; padding: 0 12px; }
+  .bar { padding: 0 12px; }
   nav { font-size: 12px; }
   nav a { padding: 8px 7px; }
-  .title { order: 1; width: 100%; padding-bottom: 8px; font-size: min(12px, 3vw); text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .prompt::after { animation: none; }
+  .prompt::after, #intro button { animation: none; }
 }

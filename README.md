@@ -8,7 +8,7 @@ Plain HTML and CSS, terminal-themed. No framework, no build step.
 - `photos/`: the picture hanging on each page
 - `style.css`: all the styling
 - `theme.js`: the light/dark switch
-- `roulette.js`: the lines rolling through the window title
+- `intro.js`: the ascii intro on the home page, and `world-map.js`: the earth it draws
 - `vercel.json`: sends old URLs to the new pages
 
 The sidebar is copied into every page, so change it in all five `.html` files.
