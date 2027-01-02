@@ -72,6 +72,9 @@ pre { margin: 0; font: inherit; white-space: pre-wrap; }
 ul { margin: 0; padding: 0; list-style: none; }
 li { margin-bottom: 16px; }
 
+li ul { margin: 16px 0 24px; padding-left: 20px; border-left: 1px solid var(--rule); } /* poems inside a collection */
+li ul li:last-child { margin-bottom: 0; }
+
 /* poems: a list of buttons, and a pop-up window for each one */
 li button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
 li button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
