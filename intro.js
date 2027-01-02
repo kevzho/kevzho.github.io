@@ -182,7 +182,8 @@ function leave() {
 
 const refreshed = performance.getEntriesByType("navigation")[0]?.type === "reload";
 const inside = document.referrer.startsWith(location.origin + "/");
-if (refreshed || !inside) {
+const ready = typeof WORLD !== "undefined"; // skip the intro if the map did not load
+if (ready && (refreshed || !inside)) {
   if (matchMedia("(pointer: coarse)").matches) intro.querySelector("button").textContent = "[ tap to continue ]";
   const fit = () => { if (intro.open) { layout(); if (calm) draw(9); } };
   intro.showModal(); // the button inside gets focus, so enter presses it
