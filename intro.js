@@ -4,7 +4,7 @@
 
 const intro = document.querySelector("#intro");
 const [back, front] = intro.querySelectorAll("pre"); // grey layer, black layer
-const quote = intro.querySelector("p");
+const quote = intro.querySelector("p"), button = intro.querySelector("button");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const COLS = 300, ROWS = 139, SEA = 71, SHORE = 83;  // the size of the picture, and the rows where the sea starts and ends
@@ -18,7 +18,7 @@ const LEAN = { "\\": "|", "|": "/", "l": "/", "!": "/", "(": "/", "_": "-" }; //
 const STILL = [[122, 62, 264, 101], [57, 106, 102, 118], [212, 115, 242, 125], [250, 104, 270, 113], [185, 123, 204, 133]];
 
 let left, right, top_, bottom; // the part of the picture that fits in the window
-let gap;                       // where the clouds part for the quote: its center and half its size
+let gap, clearing;             // where the clouds part for the quote, and the grass for the button
 let start, last = 0, leftAt = 0;
 
 const clamp = (x) => Math.min(1, Math.max(0, x));
@@ -39,8 +39,13 @@ function layout() {
     pre.style.fontSize = size + "px";
     pre.style.translate = `${x + left * cell}px ${y + top_ * size}px`;
   }
-  const q = quote.getBoundingClientRect();
-  gap = { x: ((q.left + q.right) / 2 - x) / cell, y: ((q.top + q.bottom) / 2 - y) / size, w: q.width / 2 / cell + 1, h: q.height / 2 / size };
+  // the center and half the size of some words, counted in characters
+  const around = (words) => {
+    const b = words.getBoundingClientRect();
+    return { x: ((b.left + b.right) / 2 - x) / cell, y: ((b.top + b.bottom) / 2 - y) / size, w: b.width / 2 / cell + 1, h: b.height / 2 / size };
+  };
+  gap = around(quote);
+  clearing = around(button);
 }
 
 // how dark the sky is at a spot, blending between columns so clouds glide.
@@ -51,11 +56,14 @@ function cloud(x, row) {
   return (at(c) * (1 - part) + at(c + 1) * part) / 35;
 }
 
+// how far a spot is from some words: 1 is their edge
+const distance = (words, col, row) => Math.hypot(((col - words.x) / words.w) ** 2, ((row - words.y) / words.h) ** 2) ** 0.5;
+
 // how dark the sky is once the clouds have parted for the quote. heavy clouds
 // push in past the edge of the gap and thin ones pull back, so it looks natural
 function sky(col, row, t) {
   const dark = cloud(col + t * 1.5, row);
-  let far = Math.hypot(((col - gap.x) / gap.w) ** 2, ((row - gap.y) / gap.h) ** 2) ** 0.5; // 1 is the edge of the quote
+  let far = distance(gap, col, row);
   if (far > 1) far += (dark - 0.45) * Math.min(1.1, (far - 1) * 4);
   return dark - clamp((1.65 - far) / 0.65) * clamp((t - 2.2) / 1.6) + 0.05 * (hash(col, row) - 0.5);
 }
@@ -64,6 +72,7 @@ function sky(col, row, t) {
 function look(col, row, t) {
   let char = GROUND[row - ROWS + GROUND.length]?.[col] ?? (row < SEA ? "?" : " ");
   if (char === "?") return SKY[Math.round(clamp(sky(col, row, t)) * (SKY.length - 1))];
+  if (distance(clearing, col, row) < (1 + 0.8 * hash(row, col)) * clamp((t - 2.2) / 1.6)) return " "; // the grass thins out
   if (still(col, row)) return char;
   if (row < SHORE) return char !== " " && hash(col, row + Math.floor(t * 1.5 + hash(row, col) * 9)) > 0.96 ? "~" : char; // glints on the sea
 
@@ -126,7 +135,7 @@ const refreshed = performance.getEntriesByType("navigation")[0]?.type === "reloa
 const inside = document.referrer.startsWith(location.origin + "/");
 const ready = typeof GROUND !== "undefined"; // skip the intro if the picture did not load
 if (ready && (refreshed || !inside)) {
-  if (matchMedia("(pointer: coarse)").matches) intro.querySelector("button").textContent = "[ tap to continue ]";
+  if (matchMedia("(pointer: coarse)").matches) button.textContent = "[ tap to continue ]";
   const fit = () => { if (intro.open) { layout(); if (calm) draw(9); } };
   intro.showModal(); // the button inside gets focus, so enter presses it
   fit();
