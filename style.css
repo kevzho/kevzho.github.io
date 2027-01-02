@@ -75,6 +75,13 @@ li { margin-bottom: 16px; }
 li ul { margin: 16px 0 24px; padding-left: 20px; border-left: 1px solid var(--rule); } /* poems inside a collection */
 li ul li:last-child { margin-bottom: 0; }
 
+/* a collection that expands and collapses */
+summary { display: block; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary b::after { content: " [ + ]"; color: var(--muted); }
+details[open] summary b::after { content: " [ - ]"; }
+summary:hover b::after { color: var(--ink); }
+
 /* poems: a list of buttons, and a pop-up window for each one */
 li button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
 li button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
