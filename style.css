@@ -102,11 +102,15 @@ dialog pre { padding: 24px 32px 40px; }
 body:has(dialog[open]) { overflow: hidden; }
 
 /* the intro: full-screen ascii on the home page, drawn by intro.js */
-#intro { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; overflow: hidden; font-size: clamp(7px, 0.8vw, 24px); line-height: 1.15; cursor: pointer; transition: opacity 0.7s; }
+#intro { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; overflow: hidden; cursor: pointer; transition: opacity 0.6s 0.4s; }
 #intro.leaving { opacity: 0; }
+#intro.leaving p { opacity: 0; transition: opacity 0.3s; animation: none; }
 #intro::backdrop { background: none; }
-#intro pre { position: absolute; inset: 0; padding: 0; white-space: pre; }
+#intro pre { position: absolute; top: 0; left: 0; margin: 0; padding: 0; line-height: 1; white-space: pre; }
 #intro pre:first-child { color: var(--muted); }
+#intro p { position: absolute; top: 15%; left: 50%; translate: -50%; margin: 0; padding: 14px 24px; background: var(--bg); color: var(--ink); font-size: clamp(17px, 2vw, 32px); text-align: center; white-space: nowrap; animation: appear 1.2s 2.6s backwards; }
+#intro p small { margin-top: 4px; font-size: 0.6em; }
+@keyframes appear { from { opacity: 0; } }
 #intro button { position: absolute; bottom: 24px; left: 50%; translate: -50%; padding: 6px 12px; border: 0; outline: 0; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer; animation: blink 1.4s steps(1) infinite; }
 
 /* links */
@@ -135,6 +139,9 @@ a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
   nav { font-size: 12px; }
   nav a { padding: 8px 7px; }
 }
+@media (max-height: 500px) {
+  #intro p { top: 12px; padding: 8px 20px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .prompt::after, #intro button { animation: none; }
+  .prompt::after, #intro button, #intro p { animation: none; }
 }

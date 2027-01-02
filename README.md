@@ -8,7 +8,7 @@ Plain HTML and CSS, terminal-themed. No framework, no build step.
 - `photos/`: the picture hanging on each page
 - `style.css`: all the styling
 - `theme.js`: the light/dark switch
-- `intro.js`: the ascii intro on the home page, and `world-map.js`: the earth it draws
+- `intro.js`: the ascii intro on the home page, and `scene.js`: the picture it draws, as text
 - `vercel.json`: sends old URLs to the new pages
 
 The sidebar is copied into every page, so change it in all five `.html` files.
