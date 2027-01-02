@@ -81,8 +81,10 @@
 </main>
 
 <!-- the full poems -->
-<dialog id="victor" aria-label="victor" closedby="any">
-  <form method="dialog"><h2>victor</h2><button>[ close ]</button></form>
+<dialog id="victor" class="poem" aria-label="victor">
+  <form method="dialog"><button>[ close ]</button></form>
+  <h2>victor</h2>
+  <small>triumph · jan 1</small>
 <pre>blink once, blink twice
 sheathe, unsheathe
 inhale, exhale
@@ -126,10 +128,13 @@ and as he cries
 in the other man’s crimson
 the sun shines
 upon them both</pre>
+  <button type="button" onclick="read(lavender)">next: oh, lavender →</button>
 </dialog>
 
-<dialog id="lavender" aria-label="oh, lavender" closedby="any">
-  <form method="dialog"><h2>oh, lavender</h2><button>[ close ]</button></form>
+<dialog id="lavender" class="poem" aria-label="oh, lavender">
+  <form method="dialog"><button>[ close ]</button></form>
+  <h2>oh, lavender</h2>
+  <small>grief · dec 25</small>
 <pre><i>oh, lavender</i>
 
 he’s slumping
@@ -170,10 +175,13 @@ with vacant silence
 he sits at the dinner table
 his eyes, once shallow
 now water-well deep</pre>
+  <button type="button" onclick="read(footprints)">next: a set of footprints →</button>
 </dialog>
 
-<dialog id="footprints" aria-label="a set of footprints" closedby="any">
-  <form method="dialog"><h2>a set of footprints</h2><button>[ close ]</button></form>
+<dialog id="footprints" class="poem" aria-label="a set of footprints">
+  <form method="dialog"><button>[ close ]</button></form>
+  <h2>a set of footprints</h2>
+  <small>perseverance · dec 15</small>
 <pre>the leather chafes
 the insides of our thighs
 the straps bite into
@@ -223,10 +231,13 @@ i count my steps again
 this time, as i look back
 i count only one set
 of footprints in the snow</pre>
+  <button type="button" onclick="read(sundays)">next: only on sundays →</button>
 </dialog>
 
-<dialog id="sundays" aria-label="only on sundays" closedby="any">
-  <form method="dialog"><h2>only on sundays</h2><button>[ close ]</button></form>
+<dialog id="sundays" class="poem" aria-label="only on sundays">
+  <form method="dialog"><button>[ close ]</button></form>
+  <h2>only on sundays</h2>
+  <small>love + nostalgia · nov 27</small>
 <pre>i spit the crescented green
 its bitterness settling into
 the crevices of my tongue
@@ -262,10 +273,13 @@ as I remember
 no, mom
 i never learned how to love the taste
 only the sundays that came with it</pre>
+  <button type="button" onclick="read(timeless)">next: timeless window →</button>
 </dialog>
 
-<dialog id="timeless" aria-label="timeless window" closedby="any">
-  <form method="dialog"><h2>timeless window</h2><button>[ close ]</button></form>
+<dialog id="timeless" class="poem" aria-label="timeless window">
+  <form method="dialog"><button>[ close ]</button></form>
+  <h2>timeless window</h2>
+  <small>longing · nov 22</small>
 <pre>sometimes i feel like
 i stare through a window
 back into my past
@@ -295,11 +309,13 @@ the arms, flailing now
 and he was smiling,
 rapturous in the thrill
 of being himself</pre>
+  <form method="dialog"><button>← back to writing</button></form>
 </dialog>
 
 <script>
   // open a poem at its first line
   function read(poem) {
+    document.querySelector("dialog[open]")?.close();
     poem.showModal();
     poem.scrollTop = 0;
   }
